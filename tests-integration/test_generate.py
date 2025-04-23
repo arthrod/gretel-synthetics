@@ -22,7 +22,6 @@ TOK:
 """
 
 import gzip
-import random
 import tarfile
 import tempfile
 
@@ -36,6 +35,7 @@ from smart_open import open as smart_open
 from gretel_synthetics.batch import DataFrameBatch, GenerationProgress
 from gretel_synthetics.generate_utils import DataFileGenerator
 from gretel_synthetics.utils.tar_util import safe_extractall
+import secrets
 
 BATCH_MODELS = [
     "https://gretel-public-website.s3-us-west-2.amazonaws.com/tests/synthetics/models/safecast-batch-sp-0-14.tar.gz",
@@ -165,7 +165,7 @@ def test_record_factory_simple_validator(safecast_model_dir):
 
     def _validator(rec: dict):
         # ensure returning None and True works
-        which = random.randint(0, 1)
+        which = secrets.SystemRandom().randint(0, 1)
         if which:
             assert float(rec["payload.loc_lat"])
         else:
