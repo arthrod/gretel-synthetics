@@ -597,7 +597,7 @@ def _log_sample_data(model_dir: str, sp: spm.SentencePieceProcessor):
         return
 
     with open(training_data_path) as fin:
-        sample = fin.readline().strip()
+        sample = fin.readline(5_000_000).strip()
 
     logger.info(f"Tokenizer model vocabulary size: {len(sp)} tokens")
     logger.info(
